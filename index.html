@@ -1,233 +1,154 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Year With Ahmed ♡</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#faf7f1;color:#655548;
+ font-family:Georgia,serif;text-align:center;
 }
-
-body {
-  background: #faf8f4;
-  color: #51483e;
-  font-family: Georgia, serif;
+.hero{
+ min-height:100vh;padding:35px 20px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:linear-gradient(145deg,#fffdf9,#eee4d7);
 }
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px 22px;
-  background: linear-gradient(145deg,#fffdf9,#eee5d9);
+.eyebrow{letter-spacing:4px;font-size:11px;color:#a28b73}
+h1{font-size:52px;font-weight:normal;line-height:1.3;direction:ltr}
+h2{font-size:30px;font-weight:normal;color:#806b57}
+p{line-height:2;color:#948272}
+button{
+ border:0;border-radius:30px;padding:13px 25px;
+ background:#ad967e;color:white;font-size:15px;
+ cursor:pointer;margin:10px;
 }
-
-.small {
-  letter-spacing: 4px;
-  font-size: 11px;
-  color: #a18c76;
-  margin-bottom: 28px;
+section{padding:75px 20px}
+.card{
+ background:#fff;border:1px solid #eee3d6;
+ border-radius:20px;padding:27px 18px;
+ margin:20px auto;max-width:400px;
+ box-shadow:0 8px 25px #8c725015;
 }
-
-h1 {
-  font-size: clamp(38px, 10vw, 65px);
-  font-weight: normal;
-  line-height: 1.2;
-  color: #655344;
+.icon{font-size:34px;margin-bottom:12px}
+.number{font-size:42px;color:#92785f}
+.envelope{
+ background:#f1e8dd;border-radius:15px;
+ padding:20px;margin:13px auto;max-width:370px;
+ cursor:pointer;
 }
-
-.flower {
-  font-size: 34px;
-  margin: 25px 0;
+.message{display:none;padding:15px;background:#fff;border-radius:12px;margin-top:12px}
+.message.show{display:block}
+.photo{
+ border:1px dashed #b9a38c;padding:35px;
+ border-radius:15px;color:#9a8775;
 }
-
-.subtitle {
-  font-size: 16px;
-  line-height: 1.9;
-  color: #8c7c6d;
-  max-width: 310px;
-}
-
-button {
-  margin-top: 35px;
-  padding: 15px 30px;
-  background: #b9a38d;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-section {
-  padding: 75px 23px;
-  text-align: center;
-}
-
-h2 {
-  font-size: 30px;
-  font-weight: normal;
-  color: #78634f;
-  margin-bottom: 18px;
-}
-
-.description {
-  color: #968778;
-  line-height: 1.9;
-  font-size: 15px;
-  max-width: 340px;
-  margin: auto;
-}
-
-.card {
-  background: #fff;
-  border: 1px solid #eee5da;
-  border-radius: 18px;
-  padding: 28px 20px;
-  margin: 25px auto;
-  max-width: 390px;
-  box-shadow: 0 5px 20px #b9a38d12;
-}
-
-.card p {
-  color: #8c7c6d;
-  line-height: 2;
-}
-
-.icon {
-  font-size: 30px;
-  margin-bottom: 14px;
-}
-
-footer {
-  background: #eee5d9;
-  text-align: center;
-  padding: 40px 15px;
-  color: #897765;
-  line-height: 2;
-}
-
-.hidden {
-  display: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
+footer{padding:40px;background:#eee5d9;color:#897765}
 </style>
 </head>
-
 <body>
 
 <div class="hero">
-  <p class="small">A LITTLE GIFT FOR YOU</p>
-
-  <div class="flower">♡</div>
-
-  <h1>A Year With<br>Ahmed</h1>
-
-  <div class="flower">✿</div>
-
-  <p class="subtitle">
-    One year, countless memories,
-    and a thousand little reasons
-    to be grateful for you.
-  </p>
-
-  <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
-    Open your little gift ♡
-  </button>
+ <p class="eyebrow">A LITTLE GIFT FOR YOU</p>
+ <div class="icon">♡</div>
+ <h1>A Year With<br>Ahmed</h1>
+ <p>One year, countless memories,<br>and a thousand little reasons to smile.</p>
+ <p>Made with love, by Asil ♡</p>
+ <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+ Open your gift ♡
+ </button>
 </div>
 
 <section id="story">
-  <p class="small">CHAPTER ONE</p>
-  <h2>Our Little Story</h2>
-  <p class="description">
-    Some people enter our lives
-    and make ordinary days feel special.
-    This little space is dedicated to you, Ahmed.
-  </p>
-
-  <div class="card">
-    <div class="icon">♡</div>
-    <p>
-      10 August 2025<br>
-      The beginning of our story.
-    </p>
-  </div>
+ <p class="eyebrow">CHAPTER ONE</p>
+ <h2>Our Little Story</h2>
+ <p>Some stories become our favorite part of life.</p>
+ <div class="card">
+  <div class="icon">🌷</div>
+  <h2>10 August 2025</h2>
+  <p>The beginning of our little story.</p>
+ </div>
 </section>
 
 <section style="background:#f1ebe3">
-  <p class="small">CHAPTER TWO</p>
-  <h2>Our Memories</h2>
-  <p class="description">
-    Every little moment has a place here.
-    More memories will be added soon.
-  </p>
-
-  <div class="card">
-    <div class="icon">📷</div>
-    <p>Our favorite pictures and moments.</p>
-  </div>
+ <p class="eyebrow">TIME TOGETHER</p>
+ <h2>Our Journey</h2>
+ <div class="card">
+  <div class="number" id="days">0</div>
+  <p>Days since our story began ♡</p>
+ </div>
 </section>
 
 <section>
-  <p class="small">CHAPTER THREE</p>
-  <h2>Little Things</h2>
-  <p class="description">
-    A few things I hope you never forget.
-  </p>
-
-  <div class="card">
-    <div class="icon">☁</div>
-    <p>You are appreciated more than you know.</p>
-  </div>
-
-  <div class="card">
-    <div class="icon">🌷</div>
-    <p>You deserve happiness and beautiful days.</p>
-  </div>
-
-  <div class="card">
-    <div class="icon">♡</div>
-    <p>Never forget how much your existence matters.</p>
-  </div>
+ <p class="eyebrow">CHAPTER TWO</p>
+ <h2>Our Memories</h2>
+ <p>Little moments that deserve to stay forever.</p>
+ <div class="card">
+  <div class="photo">♡ Our pictures will be here ♡</div>
+ </div>
 </section>
 
 <section style="background:#f1ebe3">
-  <p class="small">THE LAST CHAPTER</p>
-  <h2>A Message For You</h2>
+ <p class="eyebrow">CHAPTER THREE</p>
+ <h2>Open When...</h2>
+ <p>Some little letters for different days.</p>
 
-  <p class="description">
-    And now, there's something I want you to hear...
-  </p>
-
-  <div class="card">
-    <div class="icon">🎧</div>
-    <p>
-      A little voice message from Asil.
-      <br><br>
-      Coming soon ♡
-    </p>
+ <div class="envelope" onclick="toggle('m1')">
+  💌 Open when you feel tired
+  <div class="message" id="m1">
+   أحمد، تذكر إنك مش مطالب تكون قوياً طول الوقت.
+   خذ وقتك، وربنا يكتب لك الخير والفرح.
   </div>
+ </div>
+
+ <div class="envelope" onclick="toggle('m2')">
+  💌 Open when you need encouragement
+  <div class="message" id="m2">
+   أنا فخورة بكل محاولة بتعملها،
+   حتى لو النتيجة ما كانت مثل ما تمنيت.
+   لا تستسلم لأحلامك.
+  </div>
+ </div>
+
+ <div class="envelope" onclick="toggle('m3')">
+  💌 Open when you want to smile
+  <div class="message" id="m3">
+   صباح التوت يا حبيبي يا كتكوت 😂🤍
+   أتمنى تلاقي سبب يضحكك كل يوم.
+  </div>
+ </div>
+</section>
+
+<section>
+ <p class="eyebrow">THE LAST CHAPTER</p>
+ <h2>A Message From Asil</h2>
+ <div class="card">
+  <div class="icon">🎧</div>
+  <p>There's something I want you to hear in my own voice.</p>
+  <audio controls style="width:100%">
+   <source src="asil-voice.mp3" type="audio/mpeg">
+  </audio>
+  <p>With love, Asil ♡</p>
+ </div>
 </section>
 
 <footer>
-  Made with love, by Asil ♡
-  <br>
-  A Year With Ahmed · 2026
-  <br>
-  Forever a special chapter.
+ Made with love, by Asil ♡
+ <br>A Year With Ahmed · 2026
 </footer>
 
+<script>
+const start = new Date(2025,7,10);
+const today = new Date();
+const days = Math.max(0,Math.floor((today-start)/86400000));
+document.getElementById('days').textContent=days;
+
+function toggle(id){
+ document.getElementById(id).classList.toggle('show');
+}
+</script>
 </body>
 </html>
