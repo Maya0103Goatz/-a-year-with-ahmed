@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Year With My Ktkooot</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f1e9;
+  color: #62594e;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(12px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.content {
+  background: #fffefa;
+  width: 100%;
+  max-width: 600px;
+  padding: 35px 23px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(90,75,55,.07);
+}
+
+.small {
+  color: #aaa092;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.6;
+  color: #756858;
+}
+
+h2 {
+  color: #817363;
+  font-size: 22px;
+}
+
+p {
+  line-height: 2;
+}
+
+button {
+  background: #e8dfd2;
+  color: #66594a;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #d9cdbd;
+  transform: translateY(-2px);
+}
+
+.date-box {
+  background: #f7f4ee;
+  border: 1px solid #e9e2d8;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.date {
+  font-size: 19px;
+  color: #847362;
+  font-weight: bold;
+}
+
+.days {
+  font-size: 40px;
+  color: #9b8974;
+  font-weight: bold;
+  margin: 10px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.photo {
+  background: #eeece8;
+  border: 5px solid #deddd9;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo span {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #99958e;
+  font-size: 13px;
+}
+
+.envelope {
+  width: 180px;
+  height: 125px;
+  background: #e8dfd2;
+  border-radius: 10px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  cursor: pointer;
+  position: relative;
+  transition: .3s;
+  box-shadow: 0 7px 15px #00000010;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.letter {
+  display: none;
+  background: #faf7f1;
+  padding: 23px 18px;
+  border-radius: 14px;
+  text-align: right;
+  line-height: 2.2;
+  white-space: pre-line;
+  animation: appear .7s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+.audio-box {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f7f4ee;
+  border-radius: 15px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #aaa092;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+  <div class="content">
+    <div class="small">A NEW CHAPTER BEGINS</div>
+
+    <h1>
+      The Year With My Ktkooot 🐥
+    </h1>
+
+    <p>سنة جديدة وحكاية مستمرة 🤍</p>
+
+    <button onclick="goTo(2)">
+      ابدأ السنة
+    </button>
+
+    <div class="footer">A little journey made with love</div>
+  </div>
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+  <div class="content">
+
+    <div class="small">OUR LITTLE STORY</div>
+
+    <h1>حكايتنا 🤍</h1>
+
+    <div class="date-box">
+      <h2>أول يوم النا</h2>
+      <div class="date">2025 / 8 / 10</div>
+    </div>
+
+    <div class="date-box">
+      <h2>أول اعتراف لبعض</h2>
+      <div class="date">2026 / 8 / 8</div>
+    </div>
+
+    <div class="date-box">
+      <h2>عدد أيامنا مع بعض</h2>
+      <div class="days">509</div>
+      <p>يوم من الحكاية لغاية 1 يناير 2027 🐥</p>
+    </div>
+
+    <button onclick="goTo(3)">
+      أكمله
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+  <div class="content">
+
+    <div class="small">OUR MEMORIES</div>
+
+    <h1>صور وحكايات 📸</h1>
+
+    <p>كل صورة إلها حكاية وذكرى ما بتنتسى 🤍</p>
+
+    <div class="photo-grid">
+
+      <div class="photo">
+        <img src="photo1.jpg"
+        alt="ذكرياتنا الأولى"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span style="display:none">الصورة الأولى</span>
+      </div>
+
+      <div class="photo">
+        <img src="photo2.jpg"
+        alt="ذكرى ثانية"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span style="display:none">الصورة الثانية</span>
+      </div>
+
+      <div class="photo">
+        <img src="photo3.jpg"
+        alt="ذكرى ثالثة"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span style="display:none">الصورة الثالثة</span>
+      </div>
+
+      <div class="photo">
+        <img src="photo4.jpg"
+        alt="ذكرى رابعة"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span style="display:none">الصورة الرابعة</span>
+      </div>
+
+    </div>
+
+    <button onclick="goTo(4)">
+      في إشي إلك 💌
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+  <div class="content">
+
+    <div class="small">A LETTER FROM ASEEL</div>
+
+    <h1>رسالة إلك يا حمودتي 💌</h1>
+
+    <p>في رسالة مستنيتك... اضغط على الظرف</p>
+
+    <div class="envelope" onclick="openLetter()">
+      💌
+    </div>
+
+    <div class="letter" id="letter">
+أحمددد حمودتييي وكتكوتييي يا صاحب أعز الألقاب وأحلى وجود بحياتي 💓
+
+السنة خلصت وبدنا نبدأ سنة جديدة مع بعضنا كمان
+مش عارفة كيف أوصفلك شعوري وأنا بفكر إنه مرت سنة ثانية وإنت لسا جزء من يومي وتفكيري وضحكتي ومن تفاصيل يمكن إنت تشوفها عادية بس بالنسبة إلي إلها معنى كبير 🤍🌺
+
+يا روحي أنا ما بدي أحكيلك كلام حلو ومثالي عن سنة مثالية يعني لأنه إحنا مش مثاليين وأيامنا مش كلها وردي وحلوة في أيام نكون مش طايقين حالنا أصلاً بس الحلو رغم كل هاد في بينا حكاية بكل تفاصيلها وضحكاتها ومواقفها وكلامها اللي ما بفهمه غير إحنا❤️
+
+كل سنة وإنت أحمد اللي بحبه وبعرفه وكل سنة وإنت بخير يا أغلى كتكوت ويارب تكون كل السنوات الجاية ألطف وأريح على قلبك وأجمل من كل توقعاتك
+
+بحبككككككككككك كثيررررععععععععععععععععع خذ قبلاتت كثيررررررررررررررررررر 🗿🗿🗿🗿🗿🗿
+    </div>
+
+    <div class="audio-box" id="audioBox" style="display:none">
+
+      <h2>وصوتي إلك 🎧🤍</h2>
+
+      <p>وهون آخر مفاجأة... اسمعني يا كتكوتي</p>
+
+      <audio controls>
+        <source src="aseel-voice.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+
+      <p class="footer">Made with love, Aseel ♡</p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+
+function goTo(number) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number)
+    .classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+function openLetter() {
+
+  document.getElementById('letter')
+    .classList.add('show');
+
+  document.getElementById('audioBox')
+    .style.display = 'block';
+
+  document.querySelector('.envelope')
+    .style.display = 'none';
+
+}
+
+</script>
+
+</body>
+</html>
