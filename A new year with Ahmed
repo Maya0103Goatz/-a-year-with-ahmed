@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 مع حمودتي 🐥</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  color: #eaf2ff;
+  background: linear-gradient(145deg,#222b38,#536b89,#aabbd0);
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 28px 17px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.content {
+  width: 100%;
+  max-width: 560px;
+  padding: 30px 22px;
+  text-align: center;
+  background: rgba(32,43,59,.78);
+  border: 1px solid rgba(220,235,255,.25);
+  border-radius: 25px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.18);
+  position: relative;
+  z-index: 2;
+}
+
+h1,h2,p {
+  line-height: 1.8;
+}
+
+h1 {
+  color: #c8e2ff;
+}
+
+h2 {
+  color: #d4e5f8;
+}
+
+button {
+  border: 1px solid rgba(255,255,255,.3);
+  background: linear-gradient(135deg,#8797aa,#414d60);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 18px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 5px 14px #00000022;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+.year {
+  font-size: clamp(75px,20vw,125px);
+  font-weight: bold;
+  color: #a9d5ff;
+  text-shadow: 0 0 25px #79b9ff77;
+  line-height: 1.2;
+  display: inline-block;
+  transform: rotate(-5deg);
+  border-radius: 50%;
+  letter-spacing: 4px;
+}
+
+.stars {
+  font-size: 21px;
+  color: #d8eaff;
+  letter-spacing: 13px;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.4}
+  to {opacity:1}
+}
+
+.gift {
+  font-size: 25px;
+  color: #ffb1b1;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.ticket {
+  min-height: 130px;
+  background: linear-gradient(140deg,#d8e5f3,#8fa6c0);
+  color: #26384f;
+  border: 2px dashed #657d99;
+  border-radius: 15px;
+  padding: 14px 8px;
+  font-weight: bold;
+  font-family: inherit;
+  position: relative;
+}
+
+.ticket:before,
+.ticket:after {
+  content:"";
+  position:absolute;
+  width:13px;
+  height:13px;
+  background:#35485f;
+  border-radius:50%;
+  top:50%;
+}
+
+.ticket:before {right:-8px}
+.ticket:after {left:-8px}
+
+.ticket small {
+  display:block;
+  margin-top:12px;
+  font-weight:normal;
+}
+
+.message {
+  background: rgba(220,232,246,.12);
+  border: 1px solid #8faac8;
+  border-radius: 17px;
+  padding: 23px 17px;
+  line-height: 2.2;
+  white-space: pre-line;
+  font-size: 17px;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+}
+
+input {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid #91aac6;
+  background: #f2f6fb;
+  color: #25374d;
+  font-size: 17px;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+}
+
+.feedback {
+  min-height: 38px;
+  color: #c9edff;
+  font-weight: bold;
+  margin: 13px 0;
+}
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  margin: 20px auto;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+.final-letter {
+  display: none;
+  text-align: right;
+  line-height: 2.2;
+  white-space: pre-line;
+  background: #fff7f7;
+  color: #493a43;
+  border-radius: 17px;
+  padding: 20px;
+  font-size: 16px;
+  animation: appear .8s ease;
+}
+
+.final-letter.show {
+  display: block;
+}
+
+.heart {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  animation: heartUp 4s linear forwards;
+}
+
+@keyframes heartUp {
+  from {transform:translateY(0) scale(.8);opacity:1}
+  to {transform:translateY(-100vh) scale(1.5);opacity:0}
+}
+
+.footer {
+  font-size: 12px;
+  color: #c3d4e8;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+<section class="page active" id="page1">
+  <div class="content">
+    <div class="stars">✦ ✧ ⋆ ✦ ✧</div>
+
+    <div class="year">2027</div>
+
+    <h1>مع حمودتي 🐥</h1>
+
+    <p>سنة جديدة وحكاية جديدة ومفاجأة صغيرة إلك 🤍</p>
+
+    <button onclick="go(2)">
+      🎁 بدك تشوف الهدية؟ اضغط الزر
+    </button>
+
+    <div class="stars">✧ ⋆ ✦ ✧ ⋆</div>
+  </div>
+</section>
+
+
+<!-- الصفحة الثانية: التذاكر -->
+<section class="page" id="page2">
+  <div class="content">
+    <div class="stars">✦ ✧ ⋆ ✦</div>
+
+    <h1>افتح عندما... 🎟️</h1>
+    <p>اختار التذكرة المناسبة لمزاجك يا كتكوت</p>
+
+    <div class="ticket-grid">
+
+      <button class="ticket" onclick="ticket(1)">
+        🎟️
+        تريد أن تنقهر
+        <small>اضغط لفتح التذكرة</small>
+      </button>
+
+      <button class="ticket" onclick="ticket(2)">
+        🎟️
+        تريد أن تضحك
+        <small>اضغط لفتح التذكرة</small>
+      </button>
+
+      <button class="ticket" onclick="ticket(3)">
+        🎟️
+        تكون وحيد
+        <small>اضغط لفتح التذكرة</small>
+      </button>
+
+      <button class="ticket" onclick="ticket(4)">
+        🎟️
+        من أسولتك
+        <small>اضغط لفتح التذكرة</small>
+      </button>
+
+    </div>
+
+    <hr style="border-color:#8195ad">
+
+    <h2>إذا بتحبني جاوب 😂</h2>
+
+    <button onclick="go(3)">نعم 🤍</button>
+    <button onclick="noLove()">لا 😡</button>
+
+    <div id="noMessage" class="feedback"></div>
+  </div>
+</section>
+
+
+<!-- صفحات التذاكر -->
+<section class="page" id="ticketPage">
+  <div class="content">
+    <div class="stars">✦ ✧ ✦</div>
+
+    <h1 id="ticketTitle">تذكرة خاصة</h1>
+
+    <div class="message" id="ticketText"></div>
+
+    <button onclick="go(2)">↩ الرجوع للتذاكر</button>
+  </div>
+</section>
+
+
+<!-- صفحة الأسئلة -->
+<section class="page" id="page3">
+  <div class="content">
+    <div class="stars">✧ ⋆ ✦</div>
+
+    <h1>خلينا نشوف ذاكرتك يا كتكوت 😂</h1>
+
+    <div class="date-box">
+
+      <h2>السؤال الأول</h2>
+      <p>شو أكثر لقب أسيل بتحب تقوله إلك؟</p>
+
+      <input id="q1" placeholder="اكتب إجابتك هنا">
+      <div id="f1" class="feedback"></div>
+      <button onclick="check(1)">تأكيد الإجابة</button>
+
+    </div>
+
+    <hr style="border-color:#8195ad">
+
+    <div class="date-box">
+      <h2>السؤال الثاني</h2>
+      <p>أكثر شخص بنكد عليك؟</p>
+
+      <input id="q2" placeholder="اكتب إجابتك هنا">
+      <div id="f2" class="feedback"></div>
+      <button onclick="check(2)">تأكيد الإجابة</button>
+    </div>
+
+    <hr style="border-color:#8195ad">
+
+    <div class="date-box">
+      <h2>السؤال الثالث</h2>
+      <p>أكثر شخص طويل؟ 😂</p>
+
+      <input id="q3" placeholder="اكتب إجابتك هنا">
+      <div id="f3" class="feedback"></div>
+      <button onclick="check(3)">تأكيد الإجابة</button>
+    </div>
+
+    <p id="allDone" class="feedback"></p>
+
+    <button id="lastButton" style="display:none"
+      onclick="go(4)">
+      اضغط الزر يا كتكوتيي علشان رسالتك 💌
+    </button>
+  </div>
+</section>
+
+
+<!-- الصفحة الأخيرة -->
+<section class="page" id="page4">
+  <div class="content">
+
+    <div class="stars">✦ ✧ ⋆ ✦ ✧</div>
+
+    <h1 style="color:#ff9aa9">
+      مفاجأتك الأخيرة 🤍
+    </h1>
+
+    <p>اضغط على الظرف يا حمودتي</p>
+
+    <div class="envelope" onclick="openFinal()">
+      💌
+    </div>
+
+    <div class="final-letter" id="finalLetter">
+أحمددد حمودتييي وكتكوتييي يا صاحب اعز الالقاب واحلى وجود بحياتي 💓
+
+السنه خلصت وبدنا نبدأ سنه جديده مع بعضنا كمان
+مش عارفه كيغ اوصفلك شعوري وانا بفكر انه مرت سنه ثانيه وانت لسا جزء من يومي وتفكيري وضحكتي ومن تفاصيل يمكن انت تشوفها عادية بس بلنسبه الي الها معنى كبير 🤍🌺
+
+يا روحي انا مابدي احكيلك كلام حلو ومثالي عن سنه مثاليه يعني لانه احنا مش مثاليين وايمنا مش كلها وردي وحلوه في ايام نكون مش طايقين حالنا اصلا بس الحلو رغم كل هاد في بينا حكاية بكل تفاصيلعا وضحكاتها ومواقفها وكلامها الي ما بفهمه غير احنا❤️
+
+كل سنه وانت احمد الي بحبه وبعرفه وكل سنه وانت بخير يا اغلى كتكوت ويارب تكون كل السنوات الحاي الطف واريح على قلبك واجمل من كل توقعاتك
+
+بحبككككككككككك كثيررررععععععععععععععععع خذ قبلاتت كثيررررررررررررررررررر 🗿🗿🗿🗿🗿🗿
+
+<div style="text-align:center;font-weight:bold;color:#d65c75">
+بحبك كثير يا حمودتي 🤍
+</div>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+
+function go(n) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById('page' + n)
+    .classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+const tickets = {
+  1: {
+    title: "تريد أن تنقهر 😭",
+    text: "بحبك قد الحوت بطعم التوت يا حلو يا كتكوت 🐥🤍"
+  },
+
+  2: {
+    title: "تريد أن تضحك 😂",
+    text: "تذكررر لما عملنت حالنا مش منحب بعض وهيك بس احنا نحب بعض اكثر من بعض بلسر وقتها ولما اعترفنا عملنا حالنا غرباء"
+  },
+
+  3: {
+    title: "تكون وحيد 🗿",
+    text: "ياشيخ انت مو لحالك لا تنسى شمشون بعؤف اني مش مبينه من قصري بس لا تنسي تفعصني لاني تحت احم 🗿"
+  },
+
+  4: {
+    title: "من أسولتك 🤍",
+    text: "ياشيخ انا بحبك كثيررررررررررررررررررر واسفه لكل مره بزعلك فيها او اضايقك او اخليك تشعر وكاني بتضايق منك ومستخيل اتضايق منك ممكن تجلطني بس ما بكرهك خذ قبلات🗿🗿🗿🤍"
+  }
+};
+
+function ticket(n) {
+  document.getElementById('page2').classList.remove('active');
+
+  document.getElementById('ticketTitle').textContent =
+    tickets[n].title;
+
+  document.getElementById('ticketText').textContent =
+    tickets[n].text;
+
+  document.getElementById('ticketPage').classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+function noLove() {
+  document.getElementById('noMessage').textContent =
+    "اشوفففف اضغططك نعم لاجي افجر الدنيا 😡😡";
+
+}
+
+const correct = [false,false,false];
+
+function check(n) {
+
+  const input = document.getElementById('q'+n);
+  const value = input.value.trim().toLowerCase()
+    .replace(/\s/g,'');
+
+  let accepted = [];
+
+  if(n === 1) accepted = ['كتكوت'];
+  if(n === 2) accepted = ['اسيل','اسولتي','شمشون'];
+  if(n === 3) accepted = ['انا','احمد','حمودتك'];
+
+  const feedback = document.getElementById('f'+n);
+
+  if(accepted.includes(value)) {
+
+    correct[n-1] = true;
+    feedback.textContent = "✔ صححح وبحبك 🤍";
+
+    input.disabled = true;
+
+  } else {
+
+    feedback.textContent = "لااا غلط، فكر منيح يا كتكوت 😂";
+
+  }
+
+  if(correct.every(Boolean)) {
+
+    document.getElementById('allDone').textContent =
+      "مبرووووك نجحت بالاختبار يا حمودتي 🐥";
+
+    document.getElementById('lastButton').style.display =
+      'inline-block';
+
+  }
+
+}
+
+function openFinal() {
+
+  document.getElementById('finalLetter')
+    .classList.add('show');
+
+  document.querySelector('.envelope')
+    .style.display = 'none';
+
+  createHearts();
+
+}
+
+function createHearts() {
+
+  for(let i=0;i<30;i++) {
+
+    setTimeout(()=> {
+
+      const heart = document.createElement('div');
+
+      heart.className = 'heart';
+
+      heart.textContent =
+        ['❤️','💗','💕','⭐','✨'][Math.floor(Math.random()*5)];
+
+      heart.style.left = Math.random()*100+'vw';
+      heart.style.bottom = '-30px';
+      heart.style.fontSize = (15+Math.random()*25)+'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(),4000);
+
+    },i*120);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
